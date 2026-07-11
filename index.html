@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>DREAMER FC 유니폼 안내</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: #f6f3fb;
+    color: #1d1530;
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #472678, #5b2f9e);
+    color: #fff;
+    text-align: center;
+    padding: 28px 16px 22px;
+  }
+  header h1 { font-size: 1.5rem; letter-spacing: 1px; }
+  header p { font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    background: #351d5c;
+  }
+  nav a {
+    flex: 1;
+    text-align: center;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 11px 0;
+  }
+  nav a:active { background: #5b2f9e; }
+  main { max-width: 720px; margin: 0 auto; padding: 8px 14px 40px; }
+  section { margin-top: 34px; scroll-margin-top: 52px; }
+  h2 {
+    font-size: 1.15rem;
+    color: #472678;
+    border-left: 5px solid #5b2f9e;
+    padding-left: 10px;
+    margin-bottom: 14px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 1px 4px rgba(60, 30, 110, 0.08);
+  }
+  .note { font-size: 0.8rem; color: #6b6285; margin-top: 8px; }
+  /* 시안 탭 */
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .tabs button {
+    flex: 1;
+    padding: 10px 0;
+    font-size: 0.95rem;
+    border: 2px solid #5b2f9e;
+    border-radius: 8px;
+    background: #fff;
+    color: #5b2f9e;
+    cursor: pointer;
+  }
+  .tabs button.on { background: #5b2f9e; color: #fff; }
+  .kit-img { display: none; }
+  .kit-img.on { display: block; }
+  .kit-img img, details img { width: 100%; border-radius: 8px; display: block; }
+  /* 표 */
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th, td { padding: 8px 6px; text-align: center; border-bottom: 1px solid #e8e2f4; }
+  th { background: #efe9f9; color: #472678; }
+  tbody tr:nth-child(even) { background: #faf8fd; }
+  details { margin-top: 12px; }
+  summary {
+    cursor: pointer;
+    color: #5b2f9e;
+    font-size: 0.9rem;
+    padding: 8px 0;
+  }
+  /* 등번호 그리드 */
+  #numGrid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    margin-top: 12px;
+  }
+  #numGrid span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    background: #fff;
+    border: 1px solid #ddd4ee;
+    color: #b3a9cc;
+  }
+  #numGrid span.taken {
+    background: #5b2f9e;
+    border-color: #5b2f9e;
+    color: #fff;
+    font-weight: 700;
+  }
+  .legend { display: flex; gap: 14px; font-size: 0.8rem; margin-top: 10px; color: #6b6285; }
+  .legend i {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    margin-right: 4px;
+    vertical-align: -1px;
+  }
+  .price-big {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .price-big div {
+    flex: 1;
+    background: #472678;
+    color: #fff;
+    border-radius: 10px;
+    text-align: center;
+    padding: 14px 6px;
+  }
+  .price-big small { display: block; font-size: 0.78rem; opacity: 0.8; }
+  .price-big strong { font-size: 1.25rem; }
+  footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #8d84a6;
+    padding: 24px 0 36px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>DREAMER FC 유니폼</h1>
+  <p>사이즈 · 등번호 · 디자인 시안 · 가격 안내</p>
+</header>
+
+<nav>
+  <a href="#design">시안</a>
+  <a href="#size">사이즈</a>
+  <a href="#numbers">등번호</a>
+  <a href="#price">가격</a>
+</nav>
+
+<main>
+
+<section id="design">
+  <h2>디자인 시안</h2>
+  <div class="card">
+    <div class="tabs">
+      <button id="tabShort" class="on" onclick="showKit('short')">반팔</button>
+      <button id="tabLong" onclick="showKit('long')">긴팔</button>
+    </div>
+    <a id="kitShort" class="kit-img on" href="images/kit-short.jpg" target="_blank">
+      <img src="images/kit-short.jpg" alt="반팔 유니폼 시안">
+    </a>
+    <a id="kitLong" class="kit-img" href="images/kit-long.jpg" target="_blank">
+      <img src="images/kit-long.jpg" alt="긴팔 유니폼 시안" loading="lazy">
+    </a>
+    <p class="note">이미지를 누르면 원본 크기로 열립니다. 모니터에 따라 실제 색상과 차이가 있을 수 있습니다.</p>
+  </div>
+</section>
+
+<section id="size">
+  <h2>사이즈 (cm)</h2>
+  <div class="card">
+    <h3 style="font-size:0.95rem; color:#472678; margin-bottom:8px;">상의</h3>
+    <table>
+      <thead>
+        <tr><th>사이즈</th><th>총기장</th><th>어깨너비</th><th>가슴단면</th><th>소매길이</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>S (90)</td><td>69</td><td>40.5</td><td>48</td><td>22</td></tr>
+        <tr><td>M (95)</td><td>71</td><td>41</td><td>49</td><td>22.5</td></tr>
+        <tr><td>L (100)</td><td>72</td><td>42</td><td>50</td><td>23</td></tr>
+        <tr><td>XL (105)</td><td>73</td><td>42.5</td><td>51</td><td>23.5</td></tr>
+        <tr><td>2XL (110)</td><td>74</td><td>43</td><td>52.5</td><td>24</td></tr>
+        <tr><td>3XL (115)</td><td>74.5</td><td>44.5</td><td>53.5</td><td>24.5</td></tr>
+        <tr><td>4XL (120)</td><td>78</td><td>47.5</td><td>55.5</td><td>24.8</td></tr>
+        <tr><td>5XL (125)</td><td>80</td><td>48.5</td><td>56.5</td><td>25</td></tr>
+        <tr><td>6XL (130)</td><td>82</td><td>49</td><td>58</td><td>26</td></tr>
+      </tbody>
+    </table>
+    <p class="note">소매길이는 반팔 기준 실측입니다.</p>
+
+    <h3 style="font-size:0.95rem; color:#472678; margin:18px 0 8px;">하의 (5부 팬츠)</h3>
+    <table>
+      <thead>
+        <tr><th>사이즈</th><th>총기장</th><th>허리단면</th><th>밑단둘레</th><th>엉덩이단면</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>S (90)</td><td>43</td><td>30.5</td><td>47.9</td><td>38.3</td></tr>
+        <tr><td>M (95)</td><td>45</td><td>31.5</td><td>50</td><td>40.6</td></tr>
+        <tr><td>L (100)</td><td>47</td><td>32.5</td><td>52</td><td>42</td></tr>
+        <tr><td>XL (105)</td><td>49.1</td><td>33.5</td><td>54</td><td>44.1</td></tr>
+        <tr><td>2XL (110)</td><td>51.3</td><td>34.5</td><td>56</td><td>46.3</td></tr>
+        <tr><td>3XL (115)</td><td>53</td><td>36.5</td><td>57.9</td><td>48.5</td></tr>
+        <tr><td>4XL (120)</td><td>55.1</td><td>37.5</td><td>59.8</td><td>50.4</td></tr>
+      </tbody>
+    </table>
+    <p class="note">측정 방법에 따라 1~2cm 오차가 있을 수 있습니다. 마른 체형이 아니라면 사이즈업을 권장합니다.</p>
+    <details>
+      <summary>실측 안내 이미지 보기</summary>
+      <img src="images/size-top.jpg" alt="상의 실측 안내" loading="lazy">
+      <img src="images/size-bottom.jpg" alt="하의 실측 안내" loading="lazy" style="margin-top:10px;">
+    </details>
+  </div>
+</section>
+
+<section id="numbers">
+  <h2>등번호 현황</h2>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th style="width:30%;">번호</th><th>등이름</th></tr>
+      </thead>
+      <tbody id="numTable"></tbody>
+    </table>
+    <p class="note">등이름은 영문만 가능합니다 (한글 불가, 소문자 가능). 신규 번호는 아래 그리드에서 비어 있는 번호 중 선택하세요.</p>
+    <div id="numGrid"></div>
+    <div class="legend">
+      <span><i style="background:#5b2f9e;"></i>사용 중</span>
+      <span><i style="background:#fff; border:1px solid #ddd4ee;"></i>선택 가능</span>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <h2>가격 안내</h2>
+  <div class="card">
+    <div class="price-big">
+      <div><small>반팔 세트 (상의+팬츠)</small><strong>47,000원</strong></div>
+      <div><small>긴팔 세트 (상의+팬츠)</small><strong>50,000원</strong></div>
+    </div>
+    <p class="note" style="margin-top:0;">팀 견적 기준 벌당 3,000원 할인이 적용된 금액이며, VAT 별도입니다. (덴포스, 견적일 2026-03-17)</p>
+
+    <h3 style="font-size:0.95rem; color:#472678; margin:18px 0 8px;">정가표 (VAT 별도)</h3>
+    <table>
+      <tbody>
+        <tr><td>반팔 상의 단품</td><td>35,000원</td></tr>
+        <tr><td>반팔 상의 + 5부 팬츠 세트</td><td>50,000원</td></tr>
+        <tr><td>긴팔 변경</td><td>+3,000원</td></tr>
+        <tr><td>유료 넥라인</td><td>+5,000원</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size:0.95rem; color:#472678; margin:18px 0 8px;">수량별 할인 (벌당)</h3>
+    <table>
+      <tbody>
+        <tr><td>10벌대</td><td>1,000원</td><td>20벌대</td><td>2,000원</td></tr>
+        <tr><td>30벌대</td><td>3,000원</td><td>40벌대</td><td>4,000원</td></tr>
+        <tr><td>50벌 이상</td><td>5,000원</td><td>최대</td><td>5,000원</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer>DREAMER FC</footer>
+
+<script>
+  function showKit(which) {
+    document.getElementById('kitShort').classList.toggle('on', which === 'short');
+    document.getElementById('kitLong').classList.toggle('on', which === 'long');
+    document.getElementById('tabShort').classList.toggle('on', which === 'short');
+    document.getElementById('tabLong').classList.toggle('on', which === 'long');
+  }
+
+  var TAKEN = [
+    [3, 'VAN'], [4, 'JUNYEOL'], [5, 'DO'], [6, 'MOYEON'], [7, 'SEUNGMIN'],
+    [8, 'YONG'], [9, 'PYO'], [10, 'JIHUN'], [11, 'HYO'], [12, 'JG'],
+    [13, 'YOUNG'], [14, 'HO'], [15, 'HCY'], [16, 'NYUNG'], [17, 'KYU'],
+    [18, 'ULRICH'], [19, 'NY'], [20, 'JONGHYEON'], [22, 'JANG'], [25, 'SEOB'],
+    [25, 'ETHAN'], [30, 'GI'], [37, 'RACHEL'], [55, 'MUN'], [61, 'EMRAE'],
+    [77, 'JEON'], [82, 'HUNHO'], [88, 'BYUNGHO'], [94, 'WOO'], [95, 'GIM'],
+    [99, 'SONG']
+  ];
+
+  var tbody = document.getElementById('numTable');
+  TAKEN.forEach(function (row) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td><strong>' + row[0] + '</strong></td><td>' + row[1] + '</td>';
+    tbody.appendChild(tr);
+  });
+
+  var takenSet = {};
+  TAKEN.forEach(function (row) { takenSet[row[0]] = true; });
+  var grid = document.getElementById('numGrid');
+  for (var n = 1; n <= 99; n++) {
+    var cell = document.createElement('span');
+    cell.textContent = n;
+    if (takenSet[n]) cell.className = 'taken';
+    grid.appendChild(cell);
+  }
+</script>
+
+</body>
+</html>
