@@ -9,82 +9,86 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-    background: #f6f3fb;
-    color: #1d1530;
+    background: #fff;
+    color: #111;
     line-height: 1.6;
   }
   header {
-    background: linear-gradient(135deg, #472678, #5b2f9e);
-    color: #fff;
+    background: #fff;
     text-align: center;
-    padding: 28px 16px 22px;
+    padding: 30px 16px 20px;
+    border-bottom: 1px solid #e5e5e5;
   }
-  header h1 { font-size: 1.5rem; letter-spacing: 1px; }
-  header p { font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
+  header h1 { font-size: 1.5rem; letter-spacing: 1px; color: #111; }
+  header p { font-size: 0.85rem; color: #888; margin-top: 4px; }
   nav {
     position: sticky;
     top: 0;
     z-index: 10;
     display: flex;
-    background: #351d5c;
+    background: #fff;
+    border-bottom: 1px solid #e5e5e5;
   }
   nav a {
     flex: 1;
     text-align: center;
-    color: #fff;
+    color: #111;
     text-decoration: none;
     font-size: 0.9rem;
     padding: 11px 0;
   }
-  nav a:active { background: #5b2f9e; }
+  nav a:active { background: #f2f2f2; }
   main { max-width: 720px; margin: 0 auto; padding: 8px 14px 40px; }
   section { margin-top: 34px; scroll-margin-top: 52px; }
   h2 {
-    font-size: 1.15rem;
-    color: #472678;
-    border-left: 5px solid #5b2f9e;
-    padding-left: 10px;
+    font-size: 1.1rem;
+    color: #111;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #111;
     margin-bottom: 14px;
   }
+  h3 { font-size: 0.95rem; color: #111; }
   .card {
     background: #fff;
-    border-radius: 12px;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
     padding: 16px;
-    box-shadow: 0 1px 4px rgba(60, 30, 110, 0.08);
   }
-  .note { font-size: 0.8rem; color: #6b6285; margin-top: 8px; }
+  .note { font-size: 0.8rem; color: #777; margin-top: 8px; }
   /* 시안 탭 */
   .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
   .tabs button {
     flex: 1;
     padding: 10px 0;
     font-size: 0.95rem;
-    border: 2px solid #5b2f9e;
+    border: 1.5px solid #111;
     border-radius: 8px;
     background: #fff;
-    color: #5b2f9e;
+    color: #111;
     cursor: pointer;
   }
-  .tabs button.on { background: #5b2f9e; color: #fff; }
+  .tabs button.on { background: #111; color: #fff; }
   .kit-img { display: none; }
   .kit-img.on { display: block; }
   .kit-img img, details img { width: 100%; border-radius: 8px; display: block; }
   /* 표 */
   table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-  th, td { padding: 8px 6px; text-align: center; border-bottom: 1px solid #e8e2f4; }
-  th { background: #efe9f9; color: #472678; }
-  tbody tr:nth-child(even) { background: #faf8fd; }
+  th, td { padding: 8px 6px; text-align: center; border-bottom: 1px solid #eee; }
+  th { background: #f5f5f5; color: #333; }
+  tbody tr:nth-child(even) { background: #fafafa; }
   details { margin-top: 12px; }
   summary {
     cursor: pointer;
-    color: #5b2f9e;
+    color: #111;
     font-size: 0.9rem;
     padding: 9px 0;
     text-align: center;
-    border: 1.5px solid #c9b8e8;
+    border: 1.5px solid #ccc;
     border-radius: 8px;
   }
   details[open] summary { margin-bottom: 10px; }
+  /* 가격 카드 */
+  .price-caption { font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; }
   .price-big {
     display: flex;
     flex-wrap: wrap;
@@ -93,19 +97,22 @@
   }
   .price-big div {
     flex: 1 1 45%;
-    background: #472678;
-    color: #fff;
+    background: #fff;
+    border: 1px solid #e2e2e2;
     border-radius: 10px;
     text-align: center;
     padding: 14px 6px;
   }
-  .price-big small { display: block; font-size: 0.78rem; opacity: 0.8; }
-  .price-big strong { font-size: 1.25rem; }
+  .price-big small { display: block; font-size: 0.78rem; color: #777; }
+  .price-big strong { font-size: 1.25rem; color: #111; }
+  .price-big span { display: block; font-size: 0.75rem; color: #999; margin-top: 2px; }
   footer {
     text-align: center;
     font-size: 0.8rem;
-    color: #8d84a6;
-    padding: 24px 0 36px;
+    color: #999;
+    border-top: 1px solid #e5e5e5;
+    margin-top: 40px;
+    padding: 20px 0 32px;
   }
 </style>
 </head>
@@ -145,7 +152,7 @@
 <section id="size">
   <h2>사이즈 (cm)</h2>
   <div class="card">
-    <h3 style="font-size:0.95rem; color:#472678; margin-bottom:8px;">상의</h3>
+    <h3 style="margin-bottom:8px;">상의</h3>
     <table>
       <thead>
         <tr><th>사이즈</th><th>총기장</th><th>어깨너비</th><th>가슴단면</th><th>소매길이</th></tr>
@@ -164,7 +171,7 @@
     </table>
     <p class="note">소매길이는 반팔 기준 실측입니다.</p>
 
-    <h3 style="font-size:0.95rem; color:#472678; margin:18px 0 8px;">하의 (5부 팬츠)</h3>
+    <h3 style="margin:18px 0 8px;">하의 (5부 팬츠)</h3>
     <table>
       <thead>
         <tr><th>사이즈</th><th>총기장</th><th>허리단면</th><th>밑단둘레</th><th>엉덩이단면</th></tr>
@@ -204,13 +211,14 @@
 <section id="price">
   <h2>가격 안내</h2>
   <div class="card">
+    <p class="price-caption">동호회비 50% 지원 시 본인 부담금</p>
     <div class="price-big">
-      <div><small>반팔 상의</small><strong>32,000원</strong></div>
-      <div><small>긴팔 상의</small><strong>35,000원</strong></div>
-      <div><small>반팔 세트 (상의+팬츠)</small><strong>47,000원</strong></div>
-      <div><small>긴팔 세트 (상의+팬츠)</small><strong>50,000원</strong></div>
+      <div><small>반팔 상의</small><strong>16,000원</strong><span>할인가 32,000원</span></div>
+      <div><small>긴팔 상의</small><strong>17,000원</strong><span>할인가 35,000원</span></div>
+      <div><small>반팔 세트 (상의+팬츠)</small><strong>23,000원</strong><span>할인가 47,000원</span></div>
+      <div><small>긴팔 세트 (상의+팬츠)</small><strong>25,000원</strong><span>할인가 50,000원</span></div>
     </div>
-    <p class="note" style="margin-top:0;">팀 견적 기준 벌당 3,000원 할인이 적용된 금액이며, VAT 별도입니다. (덴포스, 견적일 2026-03-17)</p>
+    <p class="note" style="margin-top:0;">동호회비에서 50% 지원되며, 본인 부담금은 백원 단위 절삭 금액입니다. 할인가는 팀 견적 기준 벌당 3,000원 할인 적용가이며 VAT 별도입니다. (덴포스, 견적일 2026-03-17)</p>
     <details>
       <summary>정가표 원본 펼치기</summary>
       <img src="images/price-list.jpg" alt="덴포스 정가표 원본" loading="lazy">
@@ -246,7 +254,6 @@
     tr.innerHTML = '<td><strong>' + row[0] + '</strong></td><td>' + row[1] + '</td>';
     tbody.appendChild(tr);
   });
-
 </script>
 
 </body>
