@@ -79,48 +79,20 @@
     cursor: pointer;
     color: #5b2f9e;
     font-size: 0.9rem;
-    padding: 8px 0;
+    padding: 9px 0;
+    text-align: center;
+    border: 1.5px solid #c9b8e8;
+    border-radius: 8px;
   }
-  /* 등번호 그리드 */
-  #numGrid {
-    display: grid;
-    grid-template-columns: repeat(10, 1fr);
-    gap: 4px;
-    margin-top: 12px;
-  }
-  #numGrid span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    aspect-ratio: 1;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    background: #fff;
-    border: 1px solid #ddd4ee;
-    color: #b3a9cc;
-  }
-  #numGrid span.taken {
-    background: #5b2f9e;
-    border-color: #5b2f9e;
-    color: #fff;
-    font-weight: 700;
-  }
-  .legend { display: flex; gap: 14px; font-size: 0.8rem; margin-top: 10px; color: #6b6285; }
-  .legend i {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border-radius: 3px;
-    margin-right: 4px;
-    vertical-align: -1px;
-  }
+  details[open] summary { margin-bottom: 10px; }
   .price-big {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 14px;
   }
   .price-big div {
-    flex: 1;
+    flex: 1 1 45%;
     background: #472678;
     color: #fff;
     border-radius: 10px;
@@ -225,12 +197,7 @@
       </thead>
       <tbody id="numTable"></tbody>
     </table>
-    <p class="note">등이름은 영문만 가능합니다 (한글 불가, 소문자 가능). 신규 번호는 아래 그리드에서 비어 있는 번호 중 선택하세요.</p>
-    <div id="numGrid"></div>
-    <div class="legend">
-      <span><i style="background:#5b2f9e;"></i>사용 중</span>
-      <span><i style="background:#fff; border:1px solid #ddd4ee;"></i>선택 가능</span>
-    </div>
+    <p class="note">등이름은 영문만 가능합니다 (한글 불가, 소문자 가능). 위 표에 없는 번호는 선택 가능합니다.</p>
   </div>
 </section>
 
@@ -238,29 +205,16 @@
   <h2>가격 안내</h2>
   <div class="card">
     <div class="price-big">
+      <div><small>반팔 상의</small><strong>32,000원</strong></div>
+      <div><small>긴팔 상의</small><strong>35,000원</strong></div>
       <div><small>반팔 세트 (상의+팬츠)</small><strong>47,000원</strong></div>
       <div><small>긴팔 세트 (상의+팬츠)</small><strong>50,000원</strong></div>
     </div>
     <p class="note" style="margin-top:0;">팀 견적 기준 벌당 3,000원 할인이 적용된 금액이며, VAT 별도입니다. (덴포스, 견적일 2026-03-17)</p>
-
-    <h3 style="font-size:0.95rem; color:#472678; margin:18px 0 8px;">정가표 (VAT 별도)</h3>
-    <table>
-      <tbody>
-        <tr><td>반팔 상의 단품</td><td>35,000원</td></tr>
-        <tr><td>반팔 상의 + 5부 팬츠 세트</td><td>50,000원</td></tr>
-        <tr><td>긴팔 변경</td><td>+3,000원</td></tr>
-        <tr><td>유료 넥라인</td><td>+5,000원</td></tr>
-      </tbody>
-    </table>
-
-    <h3 style="font-size:0.95rem; color:#472678; margin:18px 0 8px;">수량별 할인 (벌당)</h3>
-    <table>
-      <tbody>
-        <tr><td>10벌대</td><td>1,000원</td><td>20벌대</td><td>2,000원</td></tr>
-        <tr><td>30벌대</td><td>3,000원</td><td>40벌대</td><td>4,000원</td></tr>
-        <tr><td>50벌 이상</td><td>5,000원</td><td>최대</td><td>5,000원</td></tr>
-      </tbody>
-    </table>
+    <details>
+      <summary>정가표 원본 펼치기</summary>
+      <img src="images/price-list.jpg" alt="덴포스 정가표 원본" loading="lazy">
+    </details>
   </div>
 </section>
 
@@ -293,15 +247,6 @@
     tbody.appendChild(tr);
   });
 
-  var takenSet = {};
-  TAKEN.forEach(function (row) { takenSet[row[0]] = true; });
-  var grid = document.getElementById('numGrid');
-  for (var n = 1; n <= 99; n++) {
-    var cell = document.createElement('span');
-    cell.textContent = n;
-    if (takenSet[n]) cell.className = 'taken';
-    grid.appendChild(cell);
-  }
 </script>
 
 </body>
